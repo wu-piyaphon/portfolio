@@ -1,0 +1,13 @@
+pre-commit:
+  parallel: true
+  commands:
+    linter:
+      glob: "*.{js,ts,jsx,tsx}"
+      run: npm run lint {staged_files}
+
+    format:
+      glob: "*.{js,ts,jsx,tsx}"
+      run: npm run check {staged_files}
+
+    type-check:
+      run: npm run type-check
