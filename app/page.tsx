@@ -1,52 +1,108 @@
+import RoadmapCard from "@/components/cards/roadmap-card"
+import Divider from "@/components/divider"
+import TypingText from "@/components/typing-text"
+import { EXPERIENCES, ICON_SIZE } from "@/constants"
 import Image from "next/image"
+import Link from "next/link"
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between bg-white px-16 py-32 sm:items-start dark:bg-black">
-        <Image className="dark:invert" src="/next.svg" alt="Next.js logo" width={100} height={20} priority />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl leading-10 font-semibold tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="p-8 font-(family-name:--font-geist-sans)">
+      {/* -- Hero -- */}
+      <section className="flex min-h-screen items-center justify-center pb-20 sm:p-20">
+        <main className="row-start-2 flex flex-col items-center gap-8">
+          <Image
+            className="aspect-square rounded-full object-cover"
+            src="/images/profile.webp"
+            alt="My Profile Image"
+            width={140}
+            height={140}
+            quality={100}
+            priority
+          />
+
+          <h1 className="text-center">
+            Experienced web developer
+            <br />
+            specializing in{" "}
+            <span className="bg-linear-to-tr from-[#008DD2] to-[#01B2EB] bg-clip-text text-transparent">React</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <h6 className="max-w-2xl text-center text-gray-400">
+            I have strong foundation in HTML, CSS, and TypeScript, and I am skilled in creating interactive and visually
+            appealing software applications using React and Next.js
+          </h6>
+
+          <div className="flex flex-row items-center gap-4">
+            <Link
+              className="bg-foreground text-background flex h-10 w-[126px] items-center justify-center gap-2 rounded-sm border border-solid border-transparent px-4 text-sm font-semibold transition-colors hover:bg-[#383838] sm:h-12 sm:min-w-[145px] sm:px-5 sm:text-base dark:hover:bg-[#ccc]"
+              href="https://www.linkedin.com/in/piyaphon-wu"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <Image src="/linkedIn.svg" alt="LinkedIn" width={18} height={18} />
+              LinkedIn
+            </Link>
+            <Link
+              className="text-background flex h-10 w-[126px] items-center justify-center gap-2 rounded-sm border border-solid border-transparent bg-[#0077d2] px-4 text-sm font-semibold transition-colors hover:bg-[#383838] sm:h-12 sm:min-w-[145px] sm:px-5 sm:text-base dark:hover:bg-[#0066d2]"
+              href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Download CV
+            </Link>
+          </div>
+        </main>
+      </section>
+
+      {/* -- About -- */}
+      <section className="pb-20 text-center sm:p-20">
+        <h6 className="mb-8 tracking-widest text-gray-400">EXPLORE ABOUT ME</h6>
+        <Divider
+          number={1}
+          title="About"
+          subtitle={
+            <TypingText
+              text={{
+                desktop: `As a web developer with a passion for creating functional and visually appealing web applications,\nI am always eager to learn and take on new challenges to improve my skills.`,
+                tablet: `As a web developer with a passion for creating functional and visually\nappealing web applications,I am always eager to learn\nand take on new challenges to improve my skills.`,
+                mobile: `As a web developer with a passion for creating\nfunctional and visually appealing web applications\nI am always eager to learn and take on\nnew challenges to improve my skills.`,
+              }}
+            />
+          }
+        />
+
+        <h6 className="mb-8 text-center tracking-widest text-gray-400">EXPERIENCE WITH</h6>
+        <div className="flex flex-wrap justify-center gap-8 dark:invert">
+          <Image src="/html.svg" alt="HTML" width={ICON_SIZE} height={ICON_SIZE} />
+          <Image src="/css.svg" alt="CSS" width={ICON_SIZE} height={ICON_SIZE} />
+          <Image
+            className="scale-90 rounded-sm"
+            src="/typescript.svg"
+            alt="TypeScript"
+            width={ICON_SIZE}
+            height={ICON_SIZE}
+          />
+          <Image src="/tailwind-css.svg" alt="Tailwind CSS" width={ICON_SIZE} height={ICON_SIZE} />
+          <Image src="/react.svg" alt="React" width={ICON_SIZE} height={ICON_SIZE} />
+          <Image src="/next-js.svg" alt="Next.js" width={ICON_SIZE} height={ICON_SIZE} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="bg-foreground text-background flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 transition-colors hover:bg-[#383838] md:w-[158px] dark:hover:bg-[#ccc]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image className="dark:invert" src="/vercel.svg" alt="Vercel logomark" width={16} height={16} />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/8 px-5 transition-colors hover:border-transparent hover:bg-black/4 md:w-[158px] dark:border-white/[.145] dark:hover:bg-[#1a1a1a]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* -- Work Experience -- */}
+      <section className="pb-20 text-center sm:p-20">
+        <Divider number={2} title="My Experience" color="orange" />
+        <div className="relative mx-auto max-w-7xl">
+          {/* -- Divider -- */}
+          <div className="absolute top-0 bottom-0 left-[16px] h-full w-px bg-gray-300/50 md:left-1/2 md:translate-x-[-50%]" />
+
+          <div className="block space-y-12">
+            {EXPERIENCES.map((item, index) => (
+              <RoadmapCard key={item.id} position={index % 2 === 0 ? "left" : "right"} {...item} />
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   )
 }
