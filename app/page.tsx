@@ -1,7 +1,8 @@
 import RoadmapCard from "@/components/cards/roadmap-card"
 import Divider from "@/components/divider"
+import InvertIcon from "@/components/icons/invert-icon"
 import TypingText from "@/components/typing-text"
-import { EXPERIENCES, ICON_SIZE } from "@/constants"
+import { EXPERIENCES, FEATURES } from "@/constants"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -40,17 +41,16 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Image src="/linkedIn.svg" alt="LinkedIn" width={18} height={18} />
+              <Image src="/icons/linkedIn.svg" alt="LinkedIn" width={18} height={18} />
               LinkedIn
             </Link>
-            <Link
+            <a
               className="text-background flex h-10 w-[126px] items-center justify-center gap-2 rounded-sm border border-solid border-transparent bg-[#0077d2] px-4 text-sm font-semibold transition-colors hover:bg-[#383838] sm:h-12 sm:min-w-[145px] sm:px-5 sm:text-base dark:hover:bg-[#0066d2]"
-              href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/documents/cv.pdf"
+              download="Piyaphon Wu - CV.pdf"
             >
               Download CV
-            </Link>
+            </a>
           </div>
         </main>
       </section>
@@ -73,19 +73,23 @@ export default function Home() {
         />
 
         <h6 className="mb-8 text-center tracking-widest text-gray-400">EXPERIENCE WITH</h6>
-        <div className="flex flex-wrap justify-center gap-8 dark:invert">
-          <Image src="/html.svg" alt="HTML" width={ICON_SIZE} height={ICON_SIZE} />
-          <Image src="/css.svg" alt="CSS" width={ICON_SIZE} height={ICON_SIZE} />
-          <Image
-            className="scale-90 rounded-sm"
-            src="/typescript.svg"
-            alt="TypeScript"
-            width={ICON_SIZE}
-            height={ICON_SIZE}
-          />
-          <Image src="/tailwind-css.svg" alt="Tailwind CSS" width={ICON_SIZE} height={ICON_SIZE} />
-          <Image src="/react.svg" alt="React" width={ICON_SIZE} height={ICON_SIZE} />
-          <Image src="/next-js.svg" alt="Next.js" width={ICON_SIZE} height={ICON_SIZE} />
+        <div className="flex flex-row flex-wrap justify-center gap-8 md:hidden">
+          {FEATURES.map((item) => (
+            <InvertIcon key={item.icon} icon={item.icon} alt={item.alt} />
+          ))}
+        </div>
+        <div className="mx-auto hidden flex-col gap-8 md:flex">
+          <div className="flex flex-row flex-wrap justify-center gap-8">
+            {FEATURES.slice(0, 5).map((item) => (
+              <InvertIcon key={item.icon} icon={item.icon} alt={item.alt} />
+            ))}
+          </div>
+
+          <div className="flex flex-row flex-wrap justify-center gap-8">
+            {FEATURES.slice(5).map((item) => (
+              <InvertIcon key={item.icon} icon={item.icon} alt={item.alt} />
+            ))}
+          </div>
         </div>
       </section>
 
