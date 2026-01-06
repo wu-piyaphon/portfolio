@@ -64,9 +64,9 @@ export default function Home() {
           subtitle={
             <TypingText
               text={{
-                desktop: `As a web developer with a passion for creating functional and visually appealing web applications,\nI am always eager to learn and take on new challenges to improve my skills.`,
-                tablet: `As a web developer with a passion for creating functional and visually\nappealing web applications,I am always eager to learn\nand take on new challenges to improve my skills.`,
-                mobile: `As a web developer with a passion for creating\nfunctional and visually appealing web applications\nI am always eager to learn and take on\nnew challenges to improve my skills.`,
+                desktop: `Full Stack Developer building high-performance applications from the database to the browser.\nI turn complex technical requirements into seamless, user-centric digital experiences.`,
+                tablet: `Full Stack Developer building high-performance applications\nfrom the database to the browser. I turn complex technical\nrequirements into seamless, user-centric digital experiences.`,
+                mobile: `Full Stack Developer building high-performance\napplications. I turn complex technical requirements into\nseamless, user-centric digital experiences.`,
               }}
             />
           }
@@ -97,7 +97,6 @@ export default function Home() {
       <section className="pb-20 text-center sm:p-20">
         <Divider number={2} title="My Experience" color="orange" />
         <div className="relative mx-auto max-w-7xl">
-          {/* -- Divider -- */}
           <div className="absolute top-0 bottom-0 left-[16px] h-full w-px bg-gray-300/50 md:left-1/2 md:translate-x-[-50%]" />
 
           <div className="block space-y-12">

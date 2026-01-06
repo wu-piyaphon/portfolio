@@ -122,7 +122,7 @@ const RoadmapCard = ({ caption, description, image, position, subtitle, title }:
       <motion.div
         variants={CARD_VARIANT}
         animate={animationStates.card}
-        className={cn("ml-10 w-[calc(100%-20px)] md:ml-0 md:w-[45%]", position === "left" ? "md:mr-8" : "md:ml-8")}
+        className={cn("ml-14 w-[calc(100%-80px)] md:ml-0 md:w-[45%]", position === "left" ? "md:mr-8" : "md:ml-8")}
       >
         <Card>
           <CardHeader className="text-start">

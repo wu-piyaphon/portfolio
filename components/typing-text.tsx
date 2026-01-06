@@ -39,7 +39,7 @@ export default function TypingText({ text }: TypingTextProps) {
   )
 
   return (
-    <div ref={ref} className="mx-auto flex max-w-max flex-col gap-2">
+    <div ref={ref} className="mx-auto flex max-w-full flex-col gap-2 overflow-hidden">
       {desktopTexts.map((text, index) => renderText(text, index, "hidden lg:block"))}
       {tabletTexts.map((text, index) => renderText(text, index, "hidden md:block lg:hidden"))}
       {mobileTexts.map((text, index) => renderText(text, index, "block md:hidden"))}
